@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "author": "Abhijit Uday Naik",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-pir-motion-sensor", "id": "pir1", "top": -140, "left": 80, "attrs": {} },
+    { "type": "wokwi-hc-sr04", "id": "ultrasonic1", "top": -150, "left": 230, "attrs": {} },
+    { "type": "wokwi-pushbutton", "id": "btn_arm", "top": 220, "left": 40, "attrs": { "color": "blue", "label": "ARM/DISARM" } },
+    { "type": "wokwi-pushbutton", "id": "btn_door", "top": 220, "left": 140, "attrs": { "color": "white", "label": "DOOR REED" } },
+    { "type": "wokwi-led", "id": "led_green", "top": -100, "left": -100, "attrs": { "color": "green" } },
+    { "type": "wokwi-led", "id": "led_yellow", "top": -50, "left": -100, "attrs": { "color": "yellow" } },
+    { "type": "wokwi-led", "id": "led_red", "top": 0, "left": -100, "attrs": { "color": "red" } },
+    { "type": "wokwi-buzzer", "id": "buzzer1", "top": 80, "left": -120, "attrs": { "volume": "0.5" } }
+  ],
+  "connections": [
+    [ "pir1:VCC", "uno:5V", "red", [] ],
+    [ "pir1:GND", "uno:GND.1", "black", [] ],
+    [ "pir1:OUT", "uno:2", "orange", [] ],
+    [ "btn_door:1.l", "uno:3", "purple", [] ],
+    [ "btn_door:2.l", "uno:GND.2", "black", [] ],
+    [ "ultrasonic1:VCC", "uno:5V", "red", [] ],
+    [ "ultrasonic1:GND", "uno:GND.1", "black", [] ],
+    [ "ultrasonic1:TRIG", "uno:4", "blue", [] ],
+    [ "ultrasonic1:ECHO", "uno:5", "cyan", [] ],
+    [ "btn_arm:1.l", "uno:6", "green", [] ],
+    [ "btn_arm:2.l", "uno:GND.2", "black", [] ],
+    [ "led_green:A", "uno:7", "green", [] ],
+    [ "led_green:C", "uno:GND.3", "black", [] ],
+    [ "led_yellow:A", "uno:8", "gold", [] ],
+    [ "led_yellow:C", "uno:GND.3", "black", [] ],
+    [ "led_red:A", "uno:9", "red", [] ],
+    [ "led_red:C", "uno:GND.3", "black", [] ],
+    [ "buzzer1:1", "uno:10", "red", [] ],
+    [ "buzzer1:2", "uno:GND.3", "black", [] ]
+  ]
+}
